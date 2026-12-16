@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Database\Seeders\RoleSeeder;
+use Database\Seeders\UserSeeder;
+use App\Models\User;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +18,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Model::reguard();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Seeders / JSON
+        $this->command->info('Executant Seeders ...');
+        $this->call([ RoleSeeder::class,
+                      UserSeeder::class, ]);
+
+        // factories
+        $this->command->info('Executant Factories ...');
+        User::factory(100)->create();
+
     }
 }
